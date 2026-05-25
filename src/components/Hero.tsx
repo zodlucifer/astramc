@@ -38,7 +38,7 @@ export function Hero() {
           className="mb-4 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs uppercase tracking-[0.3em] text-muted-foreground"
         >
           <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
-          Season 1 · Live Now
+          AstraMC · Live Now
         </motion.div>
 
         <motion.h1
