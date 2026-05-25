@@ -3,10 +3,16 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { StatsSection } from "@/components/StatsSection";
 import { ShowcaseSection } from "@/components/ShowcaseSection";
+import { AdvancedFeatures } from "@/components/AdvancedFeatures";
 import { Features } from "@/components/Features";
 import { PanoramaBand } from "@/components/PanoramaBand";
 import { LeaderboardSection } from "@/components/LeaderboardSection";
+import { ReviewsSection } from "@/components/ReviewsSection";
+import { ForumSection } from "@/components/ForumSection";
+import { StaffRanksSection } from "@/components/StaffRanksSection";
+import { PrivateSMPSection } from "@/components/PrivateSMPSection";
 import { RanksSection } from "@/components/RanksSection";
+import { ReportSection } from "@/components/ReportSection";
 import { VoteSection } from "@/components/VoteSection";
 import { ConnectSection } from "@/components/ConnectSection";
 import { DiscordSection } from "@/components/DiscordSection";
@@ -20,7 +26,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "AstraMC is a cinematic Lifesteal SMP for Java & Bedrock. Join now: astramc.playwithbao.com. Crates, economy, teams, events and more.",
+          "AstraMC is a cinematic Lifesteal SMP for Java & Bedrock. Join now: astramc.playwithbao.com. Crates, economy, teams, events, content SMP and more.",
       },
       { property: "og:title", content: "AstraMC — Lifesteal SMP" },
       {
@@ -49,11 +55,17 @@ function Index() {
         <Hero />
         <StatsSection />
         <ShowcaseSection />
+        <AdvancedFeatures />
         <Features />
         <PanoramaBand />
         <LeaderboardSection />
+        <ReviewsSection />
+        <ForumSection />
+        <StaffRanksSection />
+        <PrivateSMPSection />
         <RanksSection />
         <VoteSection />
+        <ReportSection />
         <ConnectSection />
         <DiscordSection />
         <FAQSection />
