@@ -1,9 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { StatsSection } from "@/components/StatsSection";
+import { ShowcaseSection } from "@/components/ShowcaseSection";
 import { Features } from "@/components/Features";
+import { PanoramaBand } from "@/components/PanoramaBand";
+import { LeaderboardSection } from "@/components/LeaderboardSection";
+import { RanksSection } from "@/components/RanksSection";
 import { VoteSection } from "@/components/VoteSection";
 import { ConnectSection } from "@/components/ConnectSection";
+import { DiscordSection } from "@/components/DiscordSection";
+import { FAQSection } from "@/components/FAQSection";
 import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
@@ -40,9 +47,16 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
+        <StatsSection />
+        <ShowcaseSection />
         <Features />
+        <PanoramaBand />
+        <LeaderboardSection />
+        <RanksSection />
         <VoteSection />
         <ConnectSection />
+        <DiscordSection />
+        <FAQSection />
       </main>
       <Footer />
     </div>
