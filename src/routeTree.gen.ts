@@ -9,13 +9,85 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VoteRouteImport } from './routes/vote'
+import { Route as StaffRouteImport } from './routes/staff'
+import { Route as RulesRouteImport } from './routes/rules'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as ReportRouteImport } from './routes/report'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LeaderboardRouteImport } from './routes/leaderboard'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as DiscordRouteImport } from './routes/discord'
+import { Route as CratesRouteImport } from './routes/crates'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 
+const VoteRoute = VoteRouteImport.update({
+  id: '/vote',
+  path: '/vote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RulesRoute = RulesRouteImport.update({
+  id: '/rules',
+  path: '/rules',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeaderboardRoute = LeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiscordRoute = DiscordRouteImport.update({
+  id: '/discord',
+  path: '/discord',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CratesRoute = CratesRouteImport.update({
+  id: '/crates',
+  path: '/crates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -32,40 +104,218 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/crates': typeof CratesRoute
+  '/discord': typeof DiscordRoute
+  '/faq': typeof FaqRoute
+  '/home': typeof HomeRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
+  '/media': typeof MediaRoute
+  '/news': typeof NewsRoute
+  '/report': typeof ReportRoute
+  '/reviews': typeof ReviewsRoute
+  '/rules': typeof RulesRoute
+  '/staff': typeof StaffRoute
+  '/vote': typeof VoteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/crates': typeof CratesRoute
+  '/discord': typeof DiscordRoute
+  '/faq': typeof FaqRoute
+  '/home': typeof HomeRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
+  '/media': typeof MediaRoute
+  '/news': typeof NewsRoute
+  '/report': typeof ReportRoute
+  '/reviews': typeof ReviewsRoute
+  '/rules': typeof RulesRoute
+  '/staff': typeof StaffRoute
+  '/vote': typeof VoteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/crates': typeof CratesRoute
+  '/discord': typeof DiscordRoute
+  '/faq': typeof FaqRoute
+  '/home': typeof HomeRoute
+  '/leaderboard': typeof LeaderboardRoute
   '/login': typeof LoginRoute
+  '/media': typeof MediaRoute
+  '/news': typeof NewsRoute
+  '/report': typeof ReportRoute
+  '/reviews': typeof ReviewsRoute
+  '/rules': typeof RulesRoute
+  '/staff': typeof StaffRoute
+  '/vote': typeof VoteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/login'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/crates'
+    | '/discord'
+    | '/faq'
+    | '/home'
+    | '/leaderboard'
+    | '/login'
+    | '/media'
+    | '/news'
+    | '/report'
+    | '/reviews'
+    | '/rules'
+    | '/staff'
+    | '/vote'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/login'
-  id: '__root__' | '/' | '/admin' | '/login'
+  to:
+    | '/'
+    | '/admin'
+    | '/crates'
+    | '/discord'
+    | '/faq'
+    | '/home'
+    | '/leaderboard'
+    | '/login'
+    | '/media'
+    | '/news'
+    | '/report'
+    | '/reviews'
+    | '/rules'
+    | '/staff'
+    | '/vote'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/crates'
+    | '/discord'
+    | '/faq'
+    | '/home'
+    | '/leaderboard'
+    | '/login'
+    | '/media'
+    | '/news'
+    | '/report'
+    | '/reviews'
+    | '/rules'
+    | '/staff'
+    | '/vote'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  CratesRoute: typeof CratesRoute
+  DiscordRoute: typeof DiscordRoute
+  FaqRoute: typeof FaqRoute
+  HomeRoute: typeof HomeRoute
+  LeaderboardRoute: typeof LeaderboardRoute
   LoginRoute: typeof LoginRoute
+  MediaRoute: typeof MediaRoute
+  NewsRoute: typeof NewsRoute
+  ReportRoute: typeof ReportRoute
+  ReviewsRoute: typeof ReviewsRoute
+  RulesRoute: typeof RulesRoute
+  StaffRoute: typeof StaffRoute
+  VoteRoute: typeof VoteRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/vote': {
+      id: '/vote'
+      path: '/vote'
+      fullPath: '/vote'
+      preLoaderRoute: typeof VoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rules': {
+      id: '/rules'
+      path: '/rules'
+      fullPath: '/rules'
+      preLoaderRoute: typeof RulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leaderboard': {
+      id: '/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/leaderboard'
+      preLoaderRoute: typeof LeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/discord': {
+      id: '/discord'
+      path: '/discord'
+      fullPath: '/discord'
+      preLoaderRoute: typeof DiscordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crates': {
+      id: '/crates'
+      path: '/crates'
+      fullPath: '/crates'
+      preLoaderRoute: typeof CratesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -88,7 +338,19 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  CratesRoute: CratesRoute,
+  DiscordRoute: DiscordRoute,
+  FaqRoute: FaqRoute,
+  HomeRoute: HomeRoute,
+  LeaderboardRoute: LeaderboardRoute,
   LoginRoute: LoginRoute,
+  MediaRoute: MediaRoute,
+  NewsRoute: NewsRoute,
+  ReportRoute: ReportRoute,
+  ReviewsRoute: ReviewsRoute,
+  RulesRoute: RulesRoute,
+  StaffRoute: StaffRoute,
+  VoteRoute: VoteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

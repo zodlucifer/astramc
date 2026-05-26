@@ -74,14 +74,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "AstraMC — Rule. Survive. Conquer. | Lifesteal SMP" },
+      { name: "description", content: "AstraMC is a cinematic Lifesteal SMP for Java & Bedrock. Real players, real stakes. Rule. Survive. Conquer." },
+      { name: "author", content: "AstraMC" },
+      { property: "og:title", content: "AstraMC — Lifesteal SMP" },
+      { property: "og:description", content: "A cinematic Lifesteal SMP built for serious players." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@AstraMC" },
+      { name: "theme-color", content: "#1e0f2e" },
     ],
     links: [
       {
