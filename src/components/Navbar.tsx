@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, LogOut, Shield, User as UserIcon } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { useAuth } from "@/hooks/use-auth";
 import logo from "@/assets/astramc-logo.jpeg";
 
 type Item = { label: string; href: string; desc?: string; external?: boolean };
@@ -39,9 +41,11 @@ const groups: Group[] = [
 ];
 
 export function Navbar() {
+  const { user, isAdmin, signOut } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [profileOpen, setProfileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -138,12 +142,53 @@ export function Navbar() {
             })}
           </nav>
 
-          <a
-            href="#connect"
-            className="hidden md:inline-flex items-center rounded-xl bg-astral px-4 py-2 text-sm font-medium text-primary-foreground shadow-[0_0_30px_-10px_oklch(0.62_0.22_300/0.9)] transition-transform hover:scale-[1.03]"
-          >
-            Join Now
-          </a>
+          {user ? (
+            <div className="relative hidden md:block">
+              <button
+                onClick={() => setProfileOpen((v) => !v)}
+                className="inline-flex items-center gap-2 rounded-xl glass px-3 py-2 text-sm text-foreground"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[oklch(0.5_0.22_300/0.5)] to-[oklch(0.55_0.24_22/0.4)] text-xs font-display ring-1 ring-white/10">
+                  {(user.email ?? "A")[0].toUpperCase()}
+                </span>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+              <AnimatePresence>
+                {profileOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    className="absolute right-0 top-full z-50 mt-2 w-56 glass-strong border-gradient rounded-xl p-2"
+                  >
+                    <div className="px-3 py-2 text-xs text-muted-foreground truncate">{user.email}</div>
+                    {isAdmin && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setProfileOpen(false)}
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-white/5"
+                      >
+                        <Shield className="h-4 w-4" /> Admin Panel
+                      </Link>
+                    )}
+                    <button
+                      onClick={async () => { await signOut(); setProfileOpen(false); }}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-white/5"
+                    >
+                      <LogOut className="h-4 w-4" /> Sign Out
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              className="hidden md:inline-flex items-center gap-2 rounded-xl bg-astral px-4 py-2 text-sm font-medium text-primary-foreground shadow-[0_0_30px_-10px_oklch(0.62_0.22_300/0.9)] transition-transform hover:scale-[1.03]"
+            >
+              <UserIcon className="h-3.5 w-3.5" /> Sign In
+            </Link>
+          )}
 
           <button
             onClick={() => setOpen(!open)}
