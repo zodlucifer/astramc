@@ -52,11 +52,23 @@ export function ReviewsSection() {
     setLoading(true);
     const { data } = await supabase
       .from("reviews")
-      .select("id, user_id, rating, content, created_at, profiles(username)")
+      .select("id, user_id, rating, content, created_at")
       .eq("approved", true)
       .order("created_at", { ascending: false })
       .limit(30);
-    setReviews((data as any) ?? []);
+    const rows = (data as any[]) ?? [];
+    const ids = Array.from(new Set(rows.map((r) => r.user_id)));
+    let profileMap: Record<string, { username: string | null }> = {};
+    if (ids.length) {
+      const { data: profs } = await supabase
+        .from("profiles")
+        .select("id, username")
+        .in("id", ids);
+      profileMap = Object.fromEntries(
+        (profs ?? []).map((p: any) => [p.id, { username: p.username }]),
+      );
+    }
+    setReviews(rows.map((r) => ({ ...r, profiles: profileMap[r.user_id] ?? null })));
     setLoading(false);
   }
 
