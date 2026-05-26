@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Copy, Download, Globe, Gamepad2 } from "lucide-react";
+import { LiveStatus } from "@/components/LiveStatus";
 import spawn from "@/assets/showcase-spawn.jpg";
 
 function CopyField({ label, value }: { label: string; value: string }) {
@@ -63,13 +64,7 @@ export function ConnectSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-background/80" />
               <div className="absolute bottom-6 left-6 right-6">
-                <div className="rounded-2xl glass-strong border-gradient p-5">
-                  <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Live Status</div>
-                  <div className="mt-2 flex items-center gap-3">
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
-                    <div className="font-display text-lg text-foreground">Online · 412 players</div>
-                  </div>
-                </div>
+                <LiveStatus />
               </div>
             </div>
 

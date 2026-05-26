@@ -1,87 +1,110 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Bookmark, BookmarkCheck, Star, Quote } from "lucide-react";
+import { Star, Quote, Send } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
+import { toast } from "sonner";
 
 type Review = {
   id: string;
-  name: string;
-  tag: string;
+  user_id: string;
   rating: number;
-  text: string;
-  date: string;
+  content: string;
+  created_at: string;
+  profiles?: { username: string | null } | null;
 };
 
-const initial: Review[] = [
-  {
-    id: "1",
-    name: "ObsidianWarden",
-    tag: "Nebula · 312d",
-    rating: 5,
-    text:
-      "Best Lifesteal SMP I've played. Combat feels weighty, the economy is real, and staff actually respond. Crates feel fair and events are cinematic.",
-    date: "May 18, 2026",
-  },
-  {
-    id: "2",
-    name: "EmberlyneVT",
-    tag: "Media · 188d",
-    rating: 5,
-    text:
-      "Streamed AstraMC for two months — community is mature, no toxicity in chat, and the spawn build is unreal. Highly recommend for content.",
-    date: "Apr 02, 2026",
-  },
-  {
-    id: "3",
-    name: "VoidRunner_77",
-    tag: "Astral · 96d",
-    rating: 4,
-    text:
-      "Hardcore enough to keep me hooked. Jobs and milestones give long-term goals beyond just PvP. Wish the queue was a bit faster at peak.",
-    date: "Mar 27, 2026",
-  },
-  {
-    id: "4",
-    name: "PixelMage",
-    tag: "Ember · 240d",
-    rating: 5,
-    text:
-      "Smart spawners and AFK rewards mean grinding never feels wasted. The team system makes alliances meaningful — wars get personal fast.",
-    date: "Feb 14, 2026",
-  },
-];
-
-function Stars({ value }: { value: number }) {
+function Stars({ value, onChange }: { value: number; onChange?: (n: number) => void }) {
   return (
     <div className="flex items-center gap-0.5">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          className={`h-3.5 w-3.5 ${
-            i < value ? "fill-[oklch(0.78_0.16_70)] text-[oklch(0.78_0.16_70)]" : "text-white/20"
-          }`}
-        />
-      ))}
+      {Array.from({ length: 5 }).map((_, i) => {
+        const filled = i < value;
+        const Cmp = onChange ? "button" : "div";
+        return (
+          <Cmp
+            key={i}
+            type={onChange ? "button" : undefined}
+            onClick={onChange ? () => onChange(i + 1) : undefined}
+            className={onChange ? "transition hover:scale-110" : ""}
+          >
+            <Star
+              className={`h-4 w-4 ${
+                filled ? "fill-[oklch(0.78_0.16_70)] text-[oklch(0.78_0.16_70)]" : "text-white/20"
+              }`}
+            />
+          </Cmp>
+        );
+      })}
     </div>
   );
 }
 
 export function ReviewsSection() {
-  const [saved, setSaved] = useState<Set<string>>(new Set());
-  const [filter, setFilter] = useState<"all" | "saved">("all");
+  const { user } = useAuth();
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [rating, setRating] = useState(5);
+  const [content, setContent] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const list = useMemo(
-    () => (filter === "saved" ? initial.filter((r) => saved.has(r.id)) : initial),
-    [filter, saved],
+  async function load() {
+    setLoading(true);
+    const { data } = await supabase
+      .from("reviews")
+      .select("id, user_id, rating, content, created_at")
+      .eq("approved", true)
+      .order("created_at", { ascending: false })
+      .limit(30);
+    const rows = (data as any[]) ?? [];
+    const ids = Array.from(new Set(rows.map((r) => r.user_id)));
+    let profileMap: Record<string, { username: string | null }> = {};
+    if (ids.length) {
+      const { data: profs } = await supabase
+        .from("profiles")
+        .select("id, username")
+        .in("id", ids);
+      profileMap = Object.fromEntries(
+        (profs ?? []).map((p: any) => [p.id, { username: p.username }]),
+      );
+    }
+    setReviews(rows.map((r) => ({ ...r, profiles: profileMap[r.user_id] ?? null })));
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  const avg = useMemo(
+    () =>
+      reviews.length
+        ? (reviews.reduce((a, b) => a + b.rating, 0) / reviews.length).toFixed(1)
+        : "—",
+    [reviews],
   );
 
-  const toggleSave = (id: string) =>
-    setSaved((s) => {
-      const next = new Set(s);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-
-  const avg = (initial.reduce((a, b) => a + b.rating, 0) / initial.length).toFixed(1);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!user) return;
+    if (content.trim().length < 10) {
+      toast.error("Review must be at least 10 characters.");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase
+      .from("reviews")
+      .insert({ user_id: user.id, rating, content: content.trim() });
+    setBusy(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Review posted.");
+    setContent("");
+    setRating(5);
+    load();
+  }
 
   return (
     <section id="reviews" className="relative py-32">
@@ -99,88 +122,97 @@ export function ReviewsSection() {
               <span className="text-gradient">Reviews from the Astra</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Unfiltered feedback from players, creators, and long-time members.
+              Real reviews from real players. Sign in to post your own.
             </p>
           </div>
-
-          <div className="flex items-center gap-3">
-            <div className="glass-strong border-gradient rounded-2xl px-5 py-3">
-              <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Average</div>
-              <div className="flex items-center gap-2">
-                <span className="font-display text-2xl text-foreground">{avg}</span>
-                <Stars value={5} />
-              </div>
-            </div>
-            <div className="glass rounded-2xl p-1">
-              <button
-                onClick={() => setFilter("all")}
-                className={`rounded-xl px-3 py-2 text-xs transition ${
-                  filter === "all" ? "bg-white/10 text-foreground" : "text-muted-foreground"
-                }`}
-              >
-                All
-              </button>
-              <button
-                onClick={() => setFilter("saved")}
-                className={`rounded-xl px-3 py-2 text-xs transition ${
-                  filter === "saved" ? "bg-white/10 text-foreground" : "text-muted-foreground"
-                }`}
-              >
-                Saved ({saved.size})
-              </button>
+          <div className="glass-strong border-gradient rounded-2xl px-5 py-3">
+            <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Average</div>
+            <div className="flex items-center gap-2">
+              <span className="font-display text-2xl text-foreground">{avg}</span>
+              <Stars value={Math.round(Number(avg) || 0)} />
+              <span className="ml-2 text-xs text-muted-foreground">({reviews.length})</span>
             </div>
           </div>
         </div>
 
-        {list.length === 0 ? (
+        {/* Submit */}
+        <div className="mb-10 glass-strong border-gradient rounded-2xl p-6">
+          {user ? (
+            <form onSubmit={submit} className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="text-sm text-muted-foreground">Your rating</div>
+                <Stars value={rating} onChange={setRating} />
+              </div>
+              <textarea
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                rows={3}
+                maxLength={1000}
+                placeholder="Share your experience on AstraMC…"
+                className="w-full resize-none rounded-xl bg-white/5 p-3 text-sm text-foreground ring-1 ring-white/10 outline-none focus:ring-[oklch(0.62_0.22_300/0.6)]"
+              />
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-muted-foreground">{content.length}/1000</span>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="inline-flex items-center gap-2 rounded-xl bg-astral px-4 py-2 text-sm font-medium text-primary-foreground shadow-[0_0_30px_-10px_oklch(0.62_0.22_300/0.9)] transition hover:scale-[1.03] disabled:opacity-60"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                  {busy ? "Posting…" : "Post Review"}
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+              <p className="text-sm text-muted-foreground">
+                Sign in to post a review and join the conversation.
+              </p>
+              <Link
+                to="/login"
+                className="inline-flex items-center rounded-xl bg-astral px-4 py-2 text-sm font-medium text-primary-foreground shadow-[0_0_30px_-10px_oklch(0.62_0.22_300/0.9)]"
+              >
+                Sign In
+              </Link>
+            </div>
+          )}
+        </div>
+
+        {loading ? (
+          <div className="text-center text-sm text-muted-foreground">Loading reviews…</div>
+        ) : reviews.length === 0 ? (
           <div className="glass border-gradient rounded-2xl p-10 text-center text-sm text-muted-foreground">
-            No saved reviews yet. Bookmark the ones that resonate.
+            No reviews yet. Be the first to write one.
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {list.map((r, i) => (
+            {reviews.map((r, i) => (
               <motion.article
                 key={r.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ delay: i * 0.05 }}
+                transition={{ delay: Math.min(i * 0.04, 0.4) }}
                 className="group glass-strong border-gradient relative overflow-hidden rounded-2xl p-6"
               >
                 <Quote className="absolute -right-2 -top-2 h-20 w-20 text-white/[0.04]" />
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[oklch(0.5_0.22_300/0.5)] to-[oklch(0.55_0.24_22/0.4)] font-display text-sm text-foreground ring-1 ring-white/10">
-                      {r.name[0]}
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[oklch(0.5_0.22_300/0.5)] to-[oklch(0.55_0.24_22/0.4)] font-display text-sm text-foreground ring-1 ring-white/10">
+                    {(r.profiles?.username ?? "A")[0].toUpperCase()}
+                  </div>
+                  <div>
+                    <div className="font-display text-sm text-foreground">
+                      {r.profiles?.username ?? "Astra Player"}
                     </div>
-                    <div>
-                      <div className="font-display text-sm text-foreground">{r.name}</div>
-                      <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                        {r.tag}
-                      </div>
+                    <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                      {new Date(r.created_at).toLocaleDateString()}
                     </div>
                   </div>
-                  <button
-                    onClick={() => toggleSave(r.id)}
-                    aria-label="Save review"
-                    className="rounded-lg p-2 text-muted-foreground transition hover:bg-white/5 hover:text-foreground"
-                  >
-                    {saved.has(r.id) ? (
-                      <BookmarkCheck className="h-4 w-4 text-[oklch(0.62_0.22_300)]" />
-                    ) : (
-                      <Bookmark className="h-4 w-4" />
-                    )}
-                  </button>
                 </div>
-
-                <div className="mt-4">
+                <div className="mt-3">
                   <Stars value={r.rating} />
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/85">{r.text}</p>
-                <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4 text-[11px] text-muted-foreground">
-                  <span>{r.date}</span>
-                  <span className="opacity-70">Verified Player</span>
-                </div>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/85">{r.content}</p>
               </motion.article>
             ))}
           </div>
