@@ -1,0 +1,402 @@
+Upgrade AstraMC into a highly polished, professional, dynamic Minecraft network website with a modern full-stack architecture.
+
+IMPORTANT:
+Do NOT break existing authentication, deployment, routing, Supabase integration, Cloudflare compatibility, GitHub workflow, or current dynamic systems.
+
+Maintain the AstraMC identity:
+
+- premium dark gaming theme
+- purple/red glow aesthetic
+- cinematic style
+- smooth animations
+- modern UI
+- clean spacing
+- responsive mobile-first design
+
+Do NOT make the UI flashy, cluttered, laggy, or over-animated.
+
+====================================================
+MAIN GOAL
+
+Transform AstraMC into a real advanced Minecraft network website with:
+
+- advanced admin CMS
+- dynamic customization
+- live Minecraft integration
+- professional player systems
+- better UI/UX
+- real backend-driven data
+- scalable architecture
+
+====================================================
+ADMIN PANEL OVERHAUL
+
+Expand /admin into a complete CMS dashboard.
+
+Only authorized admins should access it.
+
+Use secure role-based access control with Supabase.
+
+Admin dashboard should include:
+
+---
+
+1. WEBSITE CUSTOMIZATION SYSTEM
+
+---
+
+Allow admin to customize MOST of the website without coding.
+
+Add dynamic settings system stored in Supabase.
+
+Admin should be able to change:
+
+- global colors
+- gradients
+- navbar style
+- button colors
+- hero section background
+- body background
+- card styles
+- border glow intensity
+- fonts
+- animations intensity
+- section visibility
+- homepage layout blocks
+- announcement banner colors
+- footer content
+- Discord links
+- server IP
+- server descriptions
+- social links
+
+Changes should apply instantly without redeploying.
+
+Add:
+
+- theme presets
+- reset to default button
+- live preview mode
+
+---
+
+2. ADVANCED HOMEPAGE EDITOR
+
+---
+
+Admin can:
+
+- edit homepage hero title
+- subtitle
+- CTA buttons
+- event banners
+- feature cards
+- homepage sections
+- homepage order
+- featured announcements
+- featured players
+- featured news
+
+Use drag-and-drop section ordering.
+
+---
+
+3. IMAGE UPLOAD SYSTEM
+
+---
+
+Create real upload system using Supabase Storage.
+
+Allow:
+
+- drag and drop upload
+- direct device upload
+- mobile uploads
+- preview before upload
+- automatic optimization
+
+Use for:
+
+- gallery images
+- banners
+- thumbnails
+- news covers
+- staff avatars
+- event posters
+- homepage media
+
+NO URL REQUIRED.
+
+---
+
+4. ADVANCED NEWS SYSTEM
+
+---
+
+Create full CMS-style news system.
+
+Features:
+
+- create/edit/delete posts
+- categories
+- markdown support
+- featured articles
+- publish scheduling
+- thumbnails
+- author info
+- tags
+- pinned posts
+- comments disabled for now
+
+If no news exists:
+show professional “Coming Soon” state.
+
+---
+
+5. REPORTS SYSTEM
+
+---
+
+Improve report system.
+
+Add:
+
+- report categories
+- report status
+- admin notes
+- report history
+- player moderation history
+- timestamps
+- report filtering
+- report search
+
+Statuses:
+
+- Pending
+- Reviewing
+- Solved
+- Rejected
+
+---
+
+6. REVIEWS SYSTEM
+
+---
+
+Improve reviews.
+
+Add:
+
+- ratings
+- verified badge for registered users
+- featured reviews
+- admin approval
+- sorting
+- filtering
+- report review option
+
+---
+
+7. STAFF MANAGEMENT
+
+---
+
+Admin can:
+
+- add/edit/remove staff
+- set role
+- set permissions
+- upload avatar
+- set socials
+- reorder staff cards
+
+====================================================
+PLAYER SYSTEM OVERHAUL
+
+Create professional player ecosystem.
+
+---
+
+1. SEARCHABLE PLAYER DATABASE
+
+---
+
+Create searchable player directory.
+
+Add:
+
+- live search
+- search icon
+- player lookup
+- autocomplete
+
+---
+
+2. PLAYER PROFILE PAGES
+
+---
+
+Each player should have dedicated profile page.
+
+Show:
+
+- Minecraft username
+- Minecraft head/avatar
+- rank
+- kills
+- deaths
+- KDR
+- playtime
+- join date
+- last seen
+- online status
+- vote count
+- achievements if available
+- activity graph
+- sessions if available
+
+---
+
+3. AUTOMATIC PLAYER STATS
+
+---
+
+IMPORTANT:
+Use PLAN plugin integration.
+
+Fetch REAL player data automatically.
+
+NO fake data.
+
+Create backend integration architecture for PLAN API.
+
+Admin panel should allow configuring:
+
+- PLAN API URL
+- API key/token
+
+Add caching layer for performance.
+
+====================================================
+LIVE MINECRAFT INTEGRATION
+
+Create real server integration system.
+
+Add:
+
+- live online players
+- server MOTD
+- live status
+- server version
+- ping
+- uptime
+- TPS if available
+- activity graph
+- player trend graph
+
+If API unavailable:
+show elegant fallback state.
+
+====================================================
+ADVANCED ADMIN CMS
+
+Admin panel should also include:
+
+- dashboard analytics
+- website visits
+- player activity
+- online players history
+- upload manager
+- storage usage
+- announcement manager
+- notification center
+- quick actions
+- moderation tools
+
+====================================================
+UI/UX IMPROVEMENTS
+
+Refine entire UI.
+
+Improve:
+
+- spacing
+- typography
+- hover effects
+- transitions
+- animations
+- responsiveness
+- section consistency
+- loading states
+- skeleton loaders
+- mobile navigation
+- page transitions
+
+Add:
+
+- better sidebar navigation
+- cleaner cards
+- modern gradients
+- premium gaming visuals
+- polished forms
+- toast notifications
+- subtle parallax effects
+
+====================================================
+PERFORMANCE OPTIMIZATION
+
+Optimize:
+
+- bundle sizes
+- lazy loading
+- code splitting
+- image optimization
+- query optimization
+- caching
+- loading speed
+- mobile performance
+
+Fix:
+
+- large chunk warnings
+- unnecessary rerenders
+- duplicate queries
+
+====================================================
+SECURITY
+
+Improve:
+
+- admin route protection
+- Supabase security
+- RLS policies
+- API secret handling
+- upload validation
+- rate limiting
+
+Never expose API secrets publicly.
+
+====================================================
+TECH STACK
+
+Maintain compatibility with:
+
+- React
+- Vite
+- Supabase
+- Cloudflare Workers
+- GitHub
+- existing routing structure
+
+====================================================
+IMPORTANT
+
+Do not remove working features.
+
+Do not replace dynamic systems with fake data.
+
+Use scalable architecture.
+
+Generate any required SQL separately and clearly labeled.
+
+If PLAN API setup needs additional backend/proxy endpoints, create them cleanly.

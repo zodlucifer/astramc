@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { AuthProvider } from "@/hooks/use-auth";
+import { SiteSettingsProvider } from "@/hooks/use-site-settings";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
@@ -117,8 +118,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <Outlet />
-        <Toaster theme="dark" position="top-right" richColors />
+        <SiteSettingsProvider>
+          <Outlet />
+          <Toaster theme="dark" position="top-right" richColors />
+        </SiteSettingsProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

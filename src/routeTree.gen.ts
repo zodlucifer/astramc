@@ -14,6 +14,7 @@ import { Route as StaffRouteImport } from './routes/staff'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ReportRouteImport } from './routes/report'
+import { Route as PlayersRouteImport } from './routes/players'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as LoginRouteImport } from './routes/login'
@@ -48,6 +49,11 @@ const ReviewsRoute = ReviewsRouteImport.update({
 const ReportRoute = ReportRouteImport.update({
   id: '/report',
   path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayersRoute = PlayersRouteImport.update({
+  id: '/players',
+  path: '/players',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsRoute = NewsRouteImport.update({
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRoute
+  '/players': typeof PlayersRoute
   '/report': typeof ReportRoute
   '/reviews': typeof ReviewsRoute
   '/rules': typeof RulesRoute
@@ -129,6 +136,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRoute
+  '/players': typeof PlayersRoute
   '/report': typeof ReportRoute
   '/reviews': typeof ReviewsRoute
   '/rules': typeof RulesRoute
@@ -147,6 +155,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/media': typeof MediaRoute
   '/news': typeof NewsRoute
+  '/players': typeof PlayersRoute
   '/report': typeof ReportRoute
   '/reviews': typeof ReviewsRoute
   '/rules': typeof RulesRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/media'
     | '/news'
+    | '/players'
     | '/report'
     | '/reviews'
     | '/rules'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/media'
     | '/news'
+    | '/players'
     | '/report'
     | '/reviews'
     | '/rules'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/media'
     | '/news'
+    | '/players'
     | '/report'
     | '/reviews'
     | '/rules'
@@ -218,6 +230,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MediaRoute: typeof MediaRoute
   NewsRoute: typeof NewsRoute
+  PlayersRoute: typeof PlayersRoute
   ReportRoute: typeof ReportRoute
   ReviewsRoute: typeof ReviewsRoute
   RulesRoute: typeof RulesRoute
@@ -260,6 +273,13 @@ declare module '@tanstack/react-router' {
       path: '/report'
       fullPath: '/report'
       preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/players': {
+      id: '/players'
+      path: '/players'
+      fullPath: '/players'
+      preLoaderRoute: typeof PlayersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/news': {
@@ -346,6 +366,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MediaRoute: MediaRoute,
   NewsRoute: NewsRoute,
+  PlayersRoute: PlayersRoute,
   ReportRoute: ReportRoute,
   ReviewsRoute: ReviewsRoute,
   RulesRoute: RulesRoute,
