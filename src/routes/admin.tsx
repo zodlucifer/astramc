@@ -13,7 +13,7 @@ import {
   CheckCircle, XCircle, Eye, Plus, Save, X, RefreshCw, Crown,
   Settings, Upload, BarChart2, Activity, Globe, Link2, Type,
   ToggleLeft, ChevronDown, ChevronUp, Sliders, Eye as EyeIcon,
-  Server, Palette, Loader2, Hash, AlertCircle,
+  Server, Palette, Loader2, Hash, AlertCircle, Menu,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
