@@ -472,30 +472,49 @@ function AdminPage() {
   const groups = [...new Set(TABS.map((t) => t.group))];
 
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* Sidebar */}
+    <div className="relative flex min-h-screen bg-background">
+      {/* Mobile backdrop */}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSidebarOpen(false)}
+            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Sidebar — overlay on mobile, persistent on desktop */}
       <AnimatePresence initial={false}>
         {sidebarOpen && (
           <motion.aside
-            initial={{ width: 0, opacity: 0 }}
-            animate={{ width: 240, opacity: 1 }}
-            exit={{ width: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="shrink-0 overflow-hidden border-r border-white/5"
+            initial={{ x: -260, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -260, opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 border-r border-white/5 bg-[#070707]"
           >
-            <div className="w-60 h-full flex flex-col">
-              <div className="flex items-center gap-2.5 px-5 py-5 border-b border-white/5">
-                <Shield className="h-5 w-5 text-astral shrink-0" />
-                <span className="font-display text-sm text-foreground tracking-wider">Admin Panel</span>
+            <div className="flex h-full flex-col">
+              <div className="flex items-center justify-between gap-2.5 px-5 py-5 border-b border-white/5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Shield className="h-5 w-5 text-foreground shrink-0" />
+                  <span className="font-display text-sm text-foreground tracking-wide">Admin</span>
+                </div>
+                <button onClick={() => setSidebarOpen(false)}
+                  className="lg:hidden rounded-lg p-1.5 text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors">
+                  <X className="h-4 w-4" />
+                </button>
               </div>
               <nav className="flex-1 overflow-y-auto py-3 px-2">
                 {groups.map((group) => (
                   <div key={group} className="mb-4">
                     <div className="px-3 py-1.5 text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60">{group}</div>
                     {TABS.filter((t) => t.group === group).map(({ id, label, icon: Icon }) => (
-                      <button key={id} onClick={() => setTab(id as TabId)}
-                        className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors mb-0.5 ${tab === id ? "bg-astral/15 text-foreground ring-1 ring-[oklch(0.62_0.22_300/0.2)]" : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"}`}>
-                        <Icon className={`h-4 w-4 shrink-0 ${tab === id ? "text-[oklch(0.7_0.22_300)]" : ""}`} />
+                      <button key={id} onClick={() => { setTab(id as TabId); if (window.innerWidth < 1024) setSidebarOpen(false); }}
+                        className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors mb-0.5 ${tab === id ? "bg-white/[0.08] text-foreground ring-1 ring-white/10" : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"}`}>
+                        <Icon className="h-4 w-4 shrink-0" />
                         {label}
                         {id === "reports" && (data.reports?.filter((r) => r.status === "pending")?.length ?? 0) > 0 && (
                           <span className="ml-auto rounded-full bg-red-500/20 px-1.5 py-0.5 text-[10px] text-red-300">
@@ -509,9 +528,9 @@ function AdminPage() {
               </nav>
               <div className="border-t border-white/5 p-3">
                 <button onClick={loadAll} disabled={refreshing}
-                  className="flex w-full items-center gap-2 rounded-xl glass px-3 py-2 text-xs text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50">
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/[0.04] px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-white/[0.08] transition-colors disabled:opacity-50">
                   <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
-                  Refresh Data
+                  Refresh
                 </button>
               </div>
             </div>
@@ -522,26 +541,27 @@ function AdminPage() {
       {/* Main */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-background/50 backdrop-blur-sm sticky top-0 z-10">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-white/5 bg-background/80 backdrop-blur-md sticky top-0 z-20">
+          <div className="flex items-center gap-3 min-w-0">
             <button onClick={() => setSidebarOpen((v) => !v)}
-              className="glass rounded-xl p-2 text-muted-foreground hover:text-foreground transition-colors">
-              <Shield className="h-4 w-4" />
+              className="rounded-xl bg-white/[0.04] hover:bg-white/[0.08] p-2 text-muted-foreground hover:text-foreground transition-colors ring-1 ring-white/5">
+              <Menu className="h-4 w-4" />
             </button>
-            <span className="font-display text-sm text-foreground capitalize">
+            <span className="font-display text-sm sm:text-base text-foreground capitalize truncate">
               {TABS.find((t) => t.id === tab)?.label}
             </span>
           </div>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground">
             <span className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-            {user.email}
+            <span className="truncate max-w-[200px]">{user.email}</span>
           </div>
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           <AnimatePresence mode="wait">
             <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+
 
               {/* ── Dashboard ── */}
               {tab === "dashboard" && (
