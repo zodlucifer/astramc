@@ -399,7 +399,9 @@ function AdminPage() {
   const { user, isAdmin, loading } = useAuth();
   const navigate = useNavigate();
   const [tab, setTab] = useState<TabId>("dashboard");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window === "undefined" ? true : window.innerWidth >= 1024
+  );
   const [data, setData] = useState<Record<string, any[]>>({});
   const [stats, setStats] = useState<Record<string, number>>({});
   const [refreshing, setRefreshing] = useState(false);
