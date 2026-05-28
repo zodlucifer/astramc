@@ -7,6 +7,8 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "14.5"
   }
@@ -81,42 +83,6 @@ export type Database = {
         }
         Relationships: []
       }
-      crates: {
-        Row: {
-          color: string | null
-          created_at: string
-          description: string | null
-          display_order: number | null
-          id: string
-          items: Json | null
-          name: string
-          published: boolean
-          rarity: string
-        }
-        Insert: {
-          color?: string | null
-          created_at?: string
-          description?: string | null
-          display_order?: number | null
-          id?: string
-          items?: Json | null
-          name: string
-          published?: boolean
-          rarity: string
-        }
-        Update: {
-          color?: string | null
-          created_at?: string
-          description?: string | null
-          display_order?: number | null
-          id?: string
-          items?: Json | null
-          name?: string
-          published?: boolean
-          rarity?: string
-        }
-        Relationships: []
-      }
       events: {
         Row: {
           created_at: string
@@ -147,36 +113,6 @@ export type Database = {
           published?: boolean
           title?: string
           updated_at?: string
-        }
-        Relationships: []
-      }
-      faq: {
-        Row: {
-          answer: string
-          category: string | null
-          created_at: string
-          display_order: number | null
-          id: string
-          published: boolean
-          question: string
-        }
-        Insert: {
-          answer: string
-          category?: string | null
-          created_at?: string
-          display_order?: number | null
-          id?: string
-          published?: boolean
-          question: string
-        }
-        Update: {
-          answer?: string
-          category?: string | null
-          created_at?: string
-          display_order?: number | null
-          id?: string
-          published?: boolean
-          question?: string
         }
         Relationships: []
       }
@@ -246,42 +182,6 @@ export type Database = {
           image_url?: string
           published?: boolean
           title?: string | null
-        }
-        Relationships: []
-      }
-      leaderboard: {
-        Row: {
-          avatar_url: string | null
-          category: string
-          display_order: number | null
-          extra_data: Json | null
-          id: string
-          player_name: string
-          rank_position: number | null
-          score: number
-          updated_at: string
-        }
-        Insert: {
-          avatar_url?: string | null
-          category: string
-          display_order?: number | null
-          extra_data?: Json | null
-          id?: string
-          player_name: string
-          rank_position?: number | null
-          score?: number
-          updated_at?: string
-        }
-        Update: {
-          avatar_url?: string | null
-          category?: string
-          display_order?: number | null
-          extra_data?: Json | null
-          id?: string
-          player_name?: string
-          rank_position?: number | null
-          score?: number
-          updated_at?: string
         }
         Relationships: []
       }
@@ -408,75 +308,6 @@ export type Database = {
           id?: string
           rating?: number
           user_id?: string
-        }
-        Relationships: []
-      }
-      rules: {
-        Row: {
-          category: string
-          content: string
-          created_at: string
-          display_order: number | null
-          id: string
-          published: boolean
-          severity: string | null
-          title: string
-        }
-        Insert: {
-          category: string
-          content: string
-          created_at?: string
-          display_order?: number | null
-          id?: string
-          published?: boolean
-          severity?: string | null
-          title: string
-        }
-        Update: {
-          category?: string
-          content?: string
-          created_at?: string
-          display_order?: number | null
-          id?: string
-          published?: boolean
-          severity?: string | null
-          title?: string
-        }
-        Relationships: []
-      }
-      staff: {
-        Row: {
-          avatar_url: string | null
-          created_at: string
-          discord_tag: string | null
-          display_order: number | null
-          id: string
-          published: boolean
-          rank: string
-          role_description: string | null
-          username: string
-        }
-        Insert: {
-          avatar_url?: string | null
-          created_at?: string
-          discord_tag?: string | null
-          display_order?: number | null
-          id?: string
-          published?: boolean
-          rank: string
-          role_description?: string | null
-          username: string
-        }
-        Update: {
-          avatar_url?: string | null
-          created_at?: string
-          discord_tag?: string | null
-          display_order?: number | null
-          id?: string
-          published?: boolean
-          rank?: string
-          role_description?: string | null
-          username?: string
         }
         Relationships: []
       }
