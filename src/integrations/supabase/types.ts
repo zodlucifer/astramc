@@ -44,12 +44,14 @@ export type Database = {
       applications: {
         Row: {
           admin_notes: string | null
-          application_type: string
+          application_type: string | null
           channel_url: string | null
           created_at: string
-          experience: string
+          experience: string | null
+          follower_count: number | null
           followers: number | null
           id: string
+          minecraft_username: string | null
           platform: string | null
           status: string
           updated_at: string
@@ -57,12 +59,14 @@ export type Database = {
         }
         Insert: {
           admin_notes?: string | null
-          application_type: string
+          application_type?: string | null
           channel_url?: string | null
           created_at?: string
-          experience: string
+          experience?: string | null
+          follower_count?: number | null
           followers?: number | null
           id?: string
+          minecraft_username?: string | null
           platform?: string | null
           status?: string
           updated_at?: string
@@ -70,12 +74,14 @@ export type Database = {
         }
         Update: {
           admin_notes?: string | null
-          application_type?: string
+          application_type?: string | null
           channel_url?: string | null
           created_at?: string
-          experience?: string
+          experience?: string | null
+          follower_count?: number | null
           followers?: number | null
           id?: string
+          minecraft_username?: string | null
           platform?: string | null
           status?: string
           updated_at?: string
@@ -85,6 +91,7 @@ export type Database = {
       }
       events: {
         Row: {
+          banner_url: string | null
           created_at: string
           description: string
           event_date: string
@@ -95,6 +102,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          banner_url?: string | null
           created_at?: string
           description: string
           event_date: string
@@ -105,6 +113,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          banner_url?: string | null
           created_at?: string
           description?: string
           event_date?: string
@@ -112,6 +121,39 @@ export type Database = {
           image_url?: string | null
           published?: boolean
           title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      faq: {
+        Row: {
+          answer: string
+          category: string | null
+          created_at: string
+          display_order: number
+          id: string
+          published: boolean
+          question: string
+          updated_at: string
+        }
+        Insert: {
+          answer: string
+          category?: string | null
+          created_at?: string
+          display_order?: number
+          id?: string
+          published?: boolean
+          question: string
+          updated_at?: string
+        }
+        Update: {
+          answer?: string
+          category?: string | null
+          created_at?: string
+          display_order?: number
+          id?: string
+          published?: boolean
+          question?: string
           updated_at?: string
         }
         Relationships: []
@@ -185,32 +227,74 @@ export type Database = {
         }
         Relationships: []
       }
+      leaderboard: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          player_name: string
+          score: number
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          player_name: string
+          score?: number
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          player_name?: string
+          score?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       news_posts: {
         Row: {
-          body: string
+          author: string | null
+          body: string | null
+          category: string | null
+          content: string | null
           cover_image: string | null
+          cover_image_url: string | null
           created_at: string
           excerpt: string | null
+          featured: boolean
           id: string
           published: boolean
           title: string
           updated_at: string
         }
         Insert: {
-          body: string
+          author?: string | null
+          body?: string | null
+          category?: string | null
+          content?: string | null
           cover_image?: string | null
+          cover_image_url?: string | null
           created_at?: string
           excerpt?: string | null
+          featured?: boolean
           id?: string
           published?: boolean
           title: string
           updated_at?: string
         }
         Update: {
-          body?: string
+          author?: string | null
+          body?: string | null
+          category?: string | null
+          content?: string | null
           cover_image?: string | null
+          cover_image_url?: string | null
           created_at?: string
           excerpt?: string | null
+          featured?: boolean
           id?: string
           published?: boolean
           title?: string
@@ -308,6 +392,105 @@ export type Database = {
           id?: string
           rating?: number
           user_id?: string
+        }
+        Relationships: []
+      }
+      rules: {
+        Row: {
+          created_at: string
+          description: string
+          display_order: number
+          id: string
+          published: boolean
+          punishment: string | null
+          severity: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          display_order?: number
+          id?: string
+          published?: boolean
+          punishment?: string | null
+          severity?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          display_order?: number
+          id?: string
+          published?: boolean
+          punishment?: string | null
+          severity?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          created_at: string
+          id: string
+          key: string
+          updated_at: string
+          value: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          key: string
+          updated_at?: string
+          value?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          key?: string
+          updated_at?: string
+          value?: string | null
+        }
+        Relationships: []
+      }
+      staff: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          discord_tag: string | null
+          display_order: number
+          id: string
+          published: boolean
+          rank: string
+          role_description: string | null
+          updated_at: string
+          username: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          discord_tag?: string | null
+          display_order?: number
+          id?: string
+          published?: boolean
+          rank?: string
+          role_description?: string | null
+          updated_at?: string
+          username: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          discord_tag?: string | null
+          display_order?: number
+          id?: string
+          published?: boolean
+          rank?: string
+          role_description?: string | null
+          updated_at?: string
+          username?: string
         }
         Relationships: []
       }
